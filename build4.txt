@@ -1,0 +1,22 @@
+
+> strawberry-juice-showcase@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+
+Failed to compile.
+
+./src/app/page.tsx
+9:19  Error: 'Leaf' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/CanvasAnimation.tsx
+74:13  Error: 'playhead' is never reassigned. Use 'const' instead.  prefer-const
+
+./src/components/SplitTextReveal.tsx
+17:19  Error: 'i' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/basic-features/eslint#disabling-rules

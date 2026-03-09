@@ -1,0 +1,20 @@
+
+> strawberry-juice-showcase@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+
+Failed to compile.
+
+./src/app/page.tsx
+3:19  Error: 'Leaf' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/CanvasAnimation.tsx
+6:7  Error: 'PADDING' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+80:19  Error: 'maxScroll' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/basic-features/eslint#disabling-rules
