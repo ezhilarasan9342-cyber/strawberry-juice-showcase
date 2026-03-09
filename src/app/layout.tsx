@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   description: 'Pure. Fresh. Premium. Cold-pressed strawberry juice.',
 };
 
+import CustomCursor from '@/components/CustomCursor';
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -19,6 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`${outfit.variable} font-sans antialiased bg-[#050505] text-white selection:bg-[#FF1744] selection:text-white`}>
+        <CustomCursor />
         <ParticlesBackground />
         <SmoothScrolling>{children}</SmoothScrolling>
       </body>

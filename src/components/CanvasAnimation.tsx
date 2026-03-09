@@ -20,7 +20,7 @@ const CanvasAnimation = () => {
     const currentFrame = (index: number) => {
         const frameNumber = index + START_FRAME;
         const paddedNumber = frameNumber.toString().padStart(5, '0');
-        return `/frames/${paddedNumber}.png`;
+        return `/strawberry-juice-showcase/frames/${paddedNumber}.png`;
     };
 
     useEffect(() => {
@@ -61,8 +61,11 @@ const CanvasAnimation = () => {
             const x = canvas.width / 2 - (img.width / 2) * scale;
             const y = canvas.height / 2 - (img.height / 2) * scale;
 
-            context.clearRect(0, 0, canvas.width, canvas.height);
-            context.drawImage(img, x, y, img.width * scale, img.height * scale);
+            // Use requestAnimationFrame to ensure the browser has painted the canvas
+            requestAnimationFrame(() => {
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(img, x, y, img.width * scale, img.height * scale);
+            });
         };
 
         const resizeCanvas = () => {
@@ -80,10 +83,9 @@ const CanvasAnimation = () => {
             scrollTrigger: {
                 trigger: container,
                 start: "top top",
-                end: "+=4000",
+                end: "bottom bottom", // since container is 4000px, it ends when container hits bottom
                 scrub: 0.5, // 0.5s smooth scrubbing catchup
-                pin: true,
-                anticipatePin: 1
+                // removed pin: true because we are using sticky CSS
             }
         });
 
@@ -97,7 +99,7 @@ const CanvasAnimation = () => {
         return () => {
             window.removeEventListener('resize', resizeCanvas);
             tl.kill(); // Cleanup GSAP ScrollTrigger timeline on unmount
-            ScrollTrigger.getAll().forEach(t => t.kill());
+            ScrollTrigger.killAll();
         };
     }, [isAnimationReady, images]);
 
@@ -108,11 +110,13 @@ const CanvasAnimation = () => {
             <Preloader loadPercentage={loadPercentage} isReady={isAnimationReady} />
 
             {/* Container mapping directly to the 4000px height for GSAP to grab */}
-            <div ref={containerRef} className="h-screen w-full relative -z-10 bg-[#050505] overflow-hidden">
-                <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full object-cover opacity-80" />
+            <div ref={containerRef} className="h-[4000px] w-full relative z-[1]">
+                <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden bg-[#050505]">
+                    <canvas ref={canvasRef} className="w-full h-full object-cover opacity-100" />
 
-                {/* Subtle radial gradient overlay to fade edges */}
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#050505_90%)] mix-blend-multiply pointer-events-none z-10"></div>
+                    {/* Subtle radial gradient overlay to fade edges */}
+                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#050505_90%)] pointer-events-none z-10"></div>
+                </div>
             </div>
         </>
     );

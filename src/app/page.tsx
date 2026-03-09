@@ -8,6 +8,7 @@ import Tilt from 'react-parallax-tilt';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Droplet, LeafyGreen } from 'lucide-react';
 import { useRef } from 'react';
+import Footer from '@/components/Footer';
 
 export default function Home() {
   const storyRef = useRef<HTMLElement>(null);
@@ -26,17 +27,28 @@ export default function Home() {
       {/* CanvasAnimation handles its own pinning and 4000px height inside */}
       <CanvasAnimation />
 
-      {/* Hero Tagline overlay - Since CanvasAnimation pins itself, 
-          we place the Tagline absolutely inside the first screen so it stays while scrolling 
-          or we can put it directly below the canvas. 
-          Actually, since CanvasAnimation pins its container, placing a fixed/sticky element after it is fine.
-      */}
-      <div className="absolute top-0 right-0 left-0 h-screen pointer-events-none z-10 flex flex-col items-center justify-end pb-32">
-        <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-white mb-4 uppercase mix-blend-difference flex">
+      {/* Hero Tagline overlay */}
+      <div className="absolute top-0 right-0 left-0 h-screen pointer-events-none z-[5] flex flex-col items-center justify-end pb-32">
+        <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-white mb-12 uppercase mix-blend-difference flex">
           <SplitTextReveal text="Pure." delay={8} className="text-white drop-shadow-[0_0_20px_rgba(255,23,68,0.5)]" />
           <SplitTextReveal text="Fresh." delay={12} className="text-[#FF1744] drop-shadow-[0_0_30px_rgba(255,23,68,0.8)] mx-4 md:mx-6" />
           <SplitTextReveal text="Premium." delay={16} className="text-white drop-shadow-[0_0_20px_rgba(255,23,68,0.5)]" />
         </h1>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.5, duration: 1 }}
+          className="flex flex-col items-center justify-center opacity-60"
+        >
+          <span className="text-[10px] tracking-widest uppercase mb-4 text-white font-medium">Scroll to Discover</span>
+          <motion.div
+            animate={{ y: [0, 10, 0] }}
+            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+            className="w-[1px] h-16 bg-gradient-to-b from-white to-transparent"
+          />
+        </motion.div>
       </div>
 
       {/* STORY SECTION */}
@@ -147,6 +159,7 @@ export default function Home() {
         </FadeInSection>
       </section>
 
+      <Footer />
     </main>
   );
 }

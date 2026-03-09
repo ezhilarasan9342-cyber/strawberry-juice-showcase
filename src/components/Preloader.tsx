@@ -10,7 +10,7 @@ interface PreloaderProps {
 const Preloader = ({ loadPercentage, isReady }: PreloaderProps) => {
     return (
         <motion.div
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050505] overflow-hidden"
+            className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050505] overflow-hidden ${isReady ? 'pointer-events-none' : ''}`}
             initial={{ y: 0 }}
             animate={{ y: isReady ? '-100vh' : 0 }}
             transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1], delay: 0.5 }}
