@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Strawberry Juice</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #050505;
+            color: #fff;
+            overflow-x: hidden;
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #050505;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .progress-container {
+            width: 200px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #FF1744;
+            transition: width 0.1s linear;
+        }
+
+        #progress-text {
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* Particles Layer */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Scroll Canvas Container */
+        #canvas-container {
+            position: relative;
+            height: 4000px;
+            /* Cinematic scroll distance */
+            z-index: 10;
+        }
+
+        .canvas-sticky-wrapper {
+            position: sticky;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #scroll-canvas {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .canvas-gradient {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, #050505 90%);
+            pointer-events: none;
+        }
+
+        /* Hero Text Tracker */
+        #hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 20vh;
+        }
+
+        .tagline-container {
+            display: flex;
+            gap: 16px;
+            position: relative;
+        }
+
+        /* Mobile Breakpoint for Tagline */
+        @media (max-width: 768px) {
+            .tagline-container {
+                gap: 8px;
+            }
+        }
+
+        .tagline-word {
+            font-size: 5vw;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            mix-blend-mode: difference;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (max-width: 768px) {
+            .tagline-word {
+                font-size: 1.8rem;
+            }
+        }
+
+        .tagline-word.pure {
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
+        }
+
+        .tagline-word.fresh {
+            color: #FF1744;
+            text-shadow: 0 0 30px rgba(255, 23, 68, 0.8);
+        }
+
+        .tagline-word.premium {
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
+        }
+
+        .tagline-word.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glow-behind {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 100px;
+            background: rgba(255, 23, 68, 0.3);
+            filter: blur(60px);
+            z-index: -1;
+        }
+
+        /* Reusable Reveal Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Story Section */
+        #story {
+            position: relative;
+            z-index: 20;
+            background: #050505;
+            padding: 120px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+
+        #story h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 0 0 24px 0;
+            color: #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        #story p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 600px;
+            margin: 0;
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+        }
+
+        #story .orb {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 23, 68, 0.15);
+            filter: blur(120px);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            #story h2 {
+                font-size: 2.5rem;
+            }
+
+            #story p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Ingredients Section */
+        #ingredients {
+            position: relative;
+            z-index: 20;
+            background: linear-gradient(180deg, #050505 0%, #0a0a0a 50%, #050505 100%);
+            padding: 120px 24px;
+            text-align: center;
+        }
+
+        #ingredients h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0 0 64px 0;
+            color: #fff;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-direction: row;
+            gap: 24px;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .ingredient-card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 20px;
+            padding: 40px 32px;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .ingredient-card:hover {
+            border-color: rgba(255, 23, 68, 0.6);
+            box-shadow: 0 0 30px rgba(255, 23, 68, 0.2);
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .ingredient-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0 0 16px 0;
+            color: #fff;
+        }
+
+        .ingredient-card p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 0;
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            #ingredients h2 {
+                font-size: 2rem;
+            }
+
+            .cards-container {
+                flex-direction: column;
+            }
+        }
+
+        /* CTA Section */
+        #cta {
+            position: relative;
+            z-index: 20;
+            background: #050505;
+            padding: 160px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .cta-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(255, 23, 68, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        #cta h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0 0 16px 0;
+            color: #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        #cta p.subtext {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 0 0 48px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #FF1744, #FF6B9D);
+            color: #fff;
+            border: none;
+            padding: 18px 56px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: inherit;
+        }
+
+        .cta-btn:hover {
+            box-shadow: 0 0 40px rgba(255, 23, 68, 0.5);
+            transform: scale(1.04);
+        }
+
+        .delivery-note {
+            margin-top: 24px;
+            font-size: 0.85rem;
+            color: #FF6B9D;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            #cta h2 {
+                font-size: 2rem;
+            }
+
+            #cta padding: 120px 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+        <div id="progress-text">0%</div>
+    </div>
+
+    <!-- Particles Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Canvas Animation Section -->
+    <section id="canvas-container">
+        <div class="canvas-sticky-wrapper">
+            <canvas id="scroll-canvas"></canvas>
+            <div class="canvas-gradient"></div>
+        </div>
+
+        <!-- Hero Tagline Tracker -->
+        <div id="hero-overlay">
+            <div class="tagline-container">
+                <div class="glow-behind"></div>
+                <!-- Spans that animate in based on scroll depth -->
+                <span class="tagline-word pure" id="tag-pure">Pure.</span>
+                <span class="tagline-word fresh" id="tag-fresh">Fresh.</span>
+                <span class="tagline-word premium" id="tag-premium">Premium.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story">
+        <div class="orb"></div>
+        <div class="reveal">
+            <h2>Crafted with Love</h2>
+            <p>Every bottle is cold-pressed from the freshest strawberries, delivering pure nutrition without
+                compromise.</p>
+        </div>
+    </section>
+
+    <!-- Ingredients Section -->
+    <section id="ingredients">
+        <h2 class="reveal">What's Inside</h2>
+        <div class="cards-container">
+            <div class="ingredient-card reveal" style="transition-delay: 0ms;">
+                <div class="card-icon">🍓</div>
+                <h3>Fresh Strawberries</h3>
+                <p>Hand-picked at peak ripeness for maximum flavor</p>
+            </div>
+            <div class="ingredient-card reveal" style="transition-delay: 150ms;">
+                <div class="card-icon">💧</div>
+                <h3>Pure Spring Water</h3>
+                <p>Sourced from natural mountain springs, nothing added</p>
+            </div>
+            <div class="ingredient-card reveal" style="transition-delay: 300ms;">
+                <div class="card-icon">🍃</div>
+                <h3>Natural Sweetness</h3>
+                <p>Zero refined sugar. Just the fruit's own pure sweetness</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta">
+        <div class="cta-bg"></div>
+        <div class="reveal">
+            <h2>Ready to taste the difference?</h2>
+            <p class="subtext">Cold-pressed. Never pasteurized. Delivered to your door.</p>
+            <button class="cta-btn">Order Now</button>
+            <div class="delivery-note">Free delivery on your first order</div>
+        </div>
+    </section>
+
+    <!-- App Logic -->
+    <script>
+        // 1. FRAME DATA
+        // Generating sequential image paths. We have frames from 00057 to 00192.
+        const START_FRAME = 57;
+        const TOTAL_FRAMES = 136;
+        const frameUrls = Array.from({ length: TOTAL_FRAMES }).map((_, i) => {
+            const frameNumber = i + START_FRAME;
+            const padded = frameNumber.toString().padStart(5, '0');
+            // Assuming the HTML file is run where public is mapped, or adjusting paths
+            return `./public/frames/${padded}.png`;
+        });
+
+        // 2. PRELOADER & IMAGE CACHING
+        const loadedImages = [];
+        let loadCount = 0;
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const preloaderDiv = document.getElementById('preloader');
+
+        const imageLoadHandler = () => {
+            loadCount++;
+            const pct = Math.floor((loadCount / TOTAL_FRAMES) * 100);
+            progressBar.style.width = `${pct}%`;
+            progressText.innerText = `${pct}%`;
+
+            if (loadCount === TOTAL_FRAMES) {
+                // Done loading
+                setTimeout(() => {
+                    preloaderDiv.style.opacity = '0';
+                    setTimeout(() => {
+                        preloaderDiv.style.display = 'none';
+                        initScrollAnimation();
+                    }, 800);
+                }, 500);
+            }
+        };
+
+        // Fire off concurrent downloads
+        for (let i = 0; i < TOTAL_FRAMES; i++) {
+            const img = new Image();
+            img.src = frameUrls[i];
+            img.onload = imageLoadHandler;
+            img.onerror = () => {
+                console.error('Failed to load frame', i);
+                imageLoadHandler(); // Prevent hanging
+            };
+            loadedImages.push(img);
+        }
+
+        // 3. SCROLL CANVAS ANIMATION
+        const scrollCanvas = document.getElementById('scroll-canvas');
+        const scrollCtx = scrollCanvas.getContext('2d');
+        const canvasContainer = document.getElementById('canvas-container');
+
+        let lastFrameIndex = -1;
+        let ticking = false;
+
+        function resizeCanvas() {
+            // Keep sharp resolution
+            scrollCanvas.width = window.innerWidth;
+            scrollCanvas.height = window.innerHeight;
+            if (loadedImages.length > 0) {
+                renderFrame(Math.max(0, lastFrameIndex)); // Re-render current frame on resize
+            }
+        }
+
+        function renderFrame(index) {
+            if (index < 0 || index >= TOTAL_FRAMES) return;
+            const img = loadedImages[index];
+            if (!img) return;
+
+            // Only redraw if the frame actually changed
+            if (index === lastFrameIndex) return;
+            lastFrameIndex = index;
+
+            // Calculate cover math
+            const scale = Math.max(scrollCanvas.width / img.width, scrollCanvas.height / img.height);
+            const x = (scrollCanvas.width / 2) - (img.width / 2) * scale;
+            const y = (scrollCanvas.height / 2) - (img.height / 2) * scale;
+
+            scrollCtx.clearRect(0, 0, scrollCanvas.width, scrollCanvas.height);
+            scrollCtx.drawImage(img, x, y, img.width * scale, img.height * scale);
+        }
+
+        function initScrollAnimation() {
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Initial render
+            renderFrame(0);
+
+            // Scroll Listener
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const containerRect = canvasContainer.getBoundingClientRect();
+                        const scrollY = window.scrollY;
+                        // The container is 4000px height. We want to map scroll progress from top of container to bottom.
+                        // Wait, bounding client rect gives position relative to viewport.
+
+                        // Let's use document scroll calculation
+                        const containerTop = canvasContainer.offsetTop;
+                        const containerHeight = canvasContainer.offsetHeight; // 4000
+                        const viewportHeight = window.innerHeight;
+                        // Maximum scrollable distance within this container before it unpins
+                        const maxScroll = containerHeight - viewportHeight;
+
+                        let scrollProgress = (scrollY - containerTop) / maxScroll;
+
+                        // Clamp
+                        if (scrollProgress < 0) scrollProgress = 0;
+                        if (scrollProgress > 1) scrollProgress = 1;
+
+                        const frameIndex = Math.floor(scrollProgress * (TOTAL_FRAMES - 1));
+                        renderFrame(frameIndex);
+
+                        // Tagline staggered reveals based on scroll depth of the animation
+                        const pure = document.getElementById('tag-pure');
+                        const fresh = document.getElementById('tag-fresh');
+                        const premium = document.getElementById('tag-premium');
+
+                        if (scrollProgress > 0.70) pure.classList.add('visible'); else pure.classList.remove('visible');
+                        if (scrollProgress > 0.75) fresh.classList.add('visible'); else fresh.classList.remove('visible');
+                        if (scrollProgress > 0.80) premium.classList.add('visible'); else premium.classList.remove('visible');
+
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+        }
+
+        // 4. INTERSECTION OBSERVERS (For sections fading in)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Observer one time trigger
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 5. PARTICLES SYSTEM
+        const partCanvas = document.getElementById('particles');
+        const partCtx = partCanvas.getContext('2d');
+        const numParticles = 60;
+        let particlesArray = [];
+
+        function resizePartCanvas() {
+            partCanvas.width = window.innerWidth;
+            partCanvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizePartCanvas);
+        resizePartCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * partCanvas.width;
+                this.y = Math.random() * partCanvas.height;
+                this.radius = Math.random() * 2 + 1; // 1 to 3px
+                this.speedY = -(Math.random() * 0.6 + 0.2); // drifting up (0.2 to 0.8 px/frame)
+                this.wobbleSpeed = Math.random() * 0.05 + 0.01;
+                this.wobbleAngle = Math.random() * Math.PI * 2;
+                this.wobbleAmp = Math.random() * 0.5 + 0.1;
+                this.color = Math.random() > 0.5 ? '#FF1744' : '#FF6B9D';
+                this.opacity = Math.random() * 0.3 + 0.1; // 0.1 to 0.4
+            }
+            update() {
+                this.y += this.speedY;
+                this.wobbleAngle += this.wobbleSpeed;
+                this.x += Math.sin(this.wobbleAngle) * this.wobbleAmp;
+
+                if (this.y + this.radius < 0) {
+                    // Loop back to bottom
+                    this.y = partCanvas.height + this.radius;
+                    this.x = Math.random() * partCanvas.width;
+                }
+            }
+            draw() {
+                partCtx.save();
+                partCtx.globalAlpha = this.opacity;
+                partCtx.beginPath();
+                partCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                partCtx.fillStyle = this.color;
+                partCtx.fill();
+                partCtx.restore();
+            }
+        }
+
+        for (let i = 0; i < numParticles; i++) {
+            particlesArray.push(new Particle());
+        }
+
+        function animateParticles() {
+            partCtx.clearRect(0, 0, partCanvas.width, partCanvas.height);
+            particlesArray.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+    </script>
+</body>
+
+</html>

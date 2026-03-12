@@ -20,7 +20,7 @@ const CanvasAnimation = () => {
     const currentFrame = (index: number) => {
         const frameNumber = index + START_FRAME;
         const paddedNumber = frameNumber.toString().padStart(5, '0');
-        return `/strawberry-juice-showcase/frames/${paddedNumber}.png`;
+        return `/frames/${paddedNumber}.png`;
     };
 
     useEffect(() => {
@@ -30,7 +30,8 @@ const CanvasAnimation = () => {
         for (let i = 0; i < FRAME_COUNT; i++) {
             const img = new Image();
             img.src = currentFrame(i);
-            img.onload = () => {
+
+            const handleLoad = () => {
                 loaded++;
                 setLoadedCount(loaded);
                 if (loaded === FRAME_COUNT) {
@@ -39,6 +40,13 @@ const CanvasAnimation = () => {
                     setTimeout(() => setIsAnimationReady(true), 800);
                 }
             };
+
+            img.onload = handleLoad;
+            img.onerror = () => {
+                console.error(`Failed to load frame ${i}`);
+                handleLoad(); // Continue anyway so we don't hang
+            };
+
             loadedImages.push(img);
         }
     }, []);
@@ -109,8 +117,8 @@ const CanvasAnimation = () => {
         <>
             <Preloader loadPercentage={loadPercentage} isReady={isAnimationReady} />
 
-            {/* Container mapping directly to the 4000px height for GSAP to grab */}
-            <div ref={containerRef} className="h-[4000px] w-full relative z-[1]">
+            {/* Container mapping directly to the 150vh height for GSAP to grab */}
+            <div ref={containerRef} className="h-[150vh] w-full relative z-[1]">
                 <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden bg-[#050505]">
                     <canvas ref={canvasRef} className="w-full h-full object-cover opacity-100" />
 

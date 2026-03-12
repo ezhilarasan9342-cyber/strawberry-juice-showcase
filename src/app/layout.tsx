@@ -12,6 +12,8 @@ export const metadata: Metadata = {
 };
 
 import CustomCursor from '@/components/CustomCursor';
+import Header from '@/components/Header';
+import ScrollProgress from '@/components/ScrollProgress';
 
 export default function RootLayout({
   children,
@@ -21,7 +23,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`${outfit.variable} font-sans antialiased bg-[#050505] text-white selection:bg-[#FF1744] selection:text-white`}>
-        <CustomCursor />
+        <div className="noise-overlay" />
+        <Header />
+        <ScrollProgress />
         <ParticlesBackground />
         <SmoothScrolling>{children}</SmoothScrolling>
       </body>

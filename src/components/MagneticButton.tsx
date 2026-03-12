@@ -36,6 +36,12 @@ const MagneticButton = ({ children, className = '' }: { children: React.ReactNod
             whileTap={{ scale: 0.95 }}
             className={`relative group overflow-hidden ${className}`}
         >
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out z-0" />
+            <motion.div
+                animate={{ rotate: [0, 360] }}
+                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                className="absolute -inset-10 bg-[conic-gradient(from_90deg_at_50%_50%,#FF1744_0%,transparent_50%,#FF6B9D_100%)] opacity-0 group-hover:opacity-40 transition-opacity duration-500 blur-xl z-[-1]"
+            />
             {children}
         </motion.button>
     );

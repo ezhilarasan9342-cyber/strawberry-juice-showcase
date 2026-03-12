@@ -27,21 +27,25 @@ const SplitTextReveal = ({ text, className = '', delay = 0 }: SplitTextRevealPro
         visible: {
             opacity: 1,
             y: 0,
+            scale: 1,
             rotateX: 0,
+            filter: "blur(0px)",
             transition: {
                 type: "spring",
-                damping: 12,
-                stiffness: 100,
+                damping: 18,
+                stiffness: 80,
             },
         },
         hidden: {
             opacity: 0,
-            y: 40,
-            rotateX: -45,
+            y: 60,
+            scale: 0.9,
+            rotateX: -60,
+            filter: "blur(10px)",
             transition: {
                 type: "spring",
-                damping: 12,
-                stiffness: 100,
+                damping: 18,
+                stiffness: 80,
             },
         },
     };

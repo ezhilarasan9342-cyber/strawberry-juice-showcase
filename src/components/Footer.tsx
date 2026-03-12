@@ -5,12 +5,12 @@ import SplitTextReveal from './SplitTextReveal';
 
 export default function Footer() {
     return (
-        <footer className="relative bg-[#050505] pt-32 pb-12 px-6 md:px-12 lg:px-24 overflow-hidden border-t border-white/10 z-20">
+        <footer className="relative bg-[#050505] pt-16 pb-12 px-6 md:px-12 lg:px-24 overflow-hidden border-t border-white/10 z-20">
             {/* Background Texture/Gradient */}
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(255,23,68,0.1)_0%,transparent_50%)] pointer-events-none" />
 
             <div className="max-w-7xl mx-auto relative z-10 flex flex-col items-center">
-                <div className="w-full flex justify-between items-end mb-24 border-b border-white/10 pb-12 flex-wrap gap-12">
+                <div className="w-full flex justify-between items-end mb-12 border-b border-white/10 pb-8 flex-wrap gap-12">
                     <div>
                         <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter text-white mb-6">
                             Stay Fresh.<br />
@@ -47,7 +47,7 @@ export default function Footer() {
                     </div>
                 </div>
 
-                <div className="w-full relative flex items-center justify-center py-20 overflow-hidden">
+                <div className="w-full relative flex items-center justify-center py-10 overflow-hidden">
                     {/* Big Footer Logo */}
                     <SplitTextReveal
                         text="STRAWBERRY"
